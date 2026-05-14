@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumé – Candele Artigianali</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#f0ebe0;
+  --beige:#e6dfd2;
+  --warm:#d4c9b8;
+  --gold-text:#8b6914;
+  --gold:#c9a96e;
+  --dark:#3a2d1e;
+  --text:#5a4530;
+  --white:#faf8f4;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);font-weight:300;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--beige)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 56px;
+  background:rgba(240,235,224,.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(201,169,110,.18);
+}
+.logo-wrap{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-img{height:48px;width:auto}
+.logo-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:500;letter-spacing:.1em;
+  color:var(--dark);
+}
+.logo-text em{font-style:italic;color:var(--gold-text)}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{
+  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--text);text-decoration:none;transition:color .3s;
+  position:relative;padding-bottom:4px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:var(--gold);transform:scaleX(0);transition:transform .3s;
+}
+.nav-links a:hover{color:var(--gold-text)}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:110px 56px 80px;
+  gap:60px;
+  background:var(--cream);
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;right:0;top:0;bottom:0;width:50%;
+  background:var(--beige);z-index:0;
+}
+.hero-text{position:relative;z-index:1}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold-text);margin-bottom:28px;
+}
+.eyebrow::before,.eyebrow::after{content:'';width:28px;height:1px;background:var(--gold)}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.6rem,4.5vw,4rem);font-weight:300;
+  line-height:1.15;color:var(--dark);margin-bottom:22px;
+}
+.hero h1 em{font-style:italic;color:var(--gold-text)}
+.hero-line{width:48px;height:1.5px;background:var(--gold);margin:24px 0}
+.hero p{font-size:.95rem;line-height:2;color:var(--text);max-width:420px}
+.hero-visual{position:relative;z-index:1;display:flex;justify-content:center}
+.hero-photo{
+  width:320px;height:440px;object-fit:cover;
+  border-radius:4px;
+  box-shadow:0 24px 80px rgba(58,45,30,.18);
+}
+.hero-badge{
+  position:absolute;bottom:-16px;left:-20px;
+  background:var(--dark);color:var(--gold);
+  font-family:'Cormorant Garamond',serif;
+  font-size:.78rem;letter-spacing:.08em;line-height:1.6;
+  padding:14px 20px;border-radius:2px;text-align:center;
+  box-shadow:0 6px 24px rgba(58,45,30,.25);
+}
+
+/* ── SEZIONI ── */
+section{padding:100px 56px}
+.tag{display:block;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-text);margin-bottom:14px}
+.title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:300;color:var(--dark);line-height:1.2;margin-bottom:16px}
+.title em{font-style:italic;color:var(--gold-text)}
+.sub{font-size:.93rem;line-height:1.95;color:var(--text);max-width:560px}
+.rule{width:40px;height:1.5px;background:var(--gold);margin:18px 0}
+
+/* ── CHI SONO ── */
+.about{background:var(--white);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-photo-wrap{position:relative}
+.about-photo{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;box-shadow:0 20px 60px rgba(58,45,30,.12)}
+.about-quote{
+  border-left:2px solid var(--gold);padding-left:24px;margin:28px 0;
+  font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;
+  color:var(--gold-text);line-height:1.8;
+}
+.about-p{font-size:.9rem;line-height:2;color:var(--text);margin-bottom:14px}
+
+/* ── VALORI ── */
+.valori{background:var(--dark)}
+.valori .tag{color:var(--gold)}
+.valori .title{color:var(--white)}
+.valori .sub{color:var(--warm)}
+.valori-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:56px;background:rgba(201,169,110,.12)}
+.vcard{background:var(--dark);padding:48px 40px;transition:background .3s}
+.vcard:hover{background:#2e2416}
+.vcard-icon{font-size:2rem;margin-bottom:20px;display:block}
+.vcard h3{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--white);margin-bottom:12px}
+.vcard p{font-size:.87rem;line-height:1.9;color:var(--warm)}
+
+/* ── CREAZIONI ── */
+.creazioni{background:var(--cream)}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.prod-card{
+  background:var(--white);border-radius:4px;overflow:hidden;
+  box-shadow:0 4px 24px rgba(58,45,30,.07);
+  transition:transform .4s,box-shadow .4s;
+}
+.prod-card:hover{transform:translateY(-6px);box-shadow:0 16px 50px rgba(58,45,30,.13)}
+.prod-img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;
+  display:block;background:var(--beige);
+}
+.prod-body{padding:24px}
+.prod-cat{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-text);margin-bottom:6px;display:block}
+.prod-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--dark);margin-bottom:6px}
+.prod-price{font-size:.82rem;color:var(--gold-text);letter-spacing:.05em}
+.prod-desc{font-size:.83rem;line-height:1.75;color:var(--text);margin-top:6px}
+
+/* ── GALLERY ── */
+.gallery{background:var(--beige)}
+.gallery-title-wrap{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:240px;
+  gap:12px;
+}
+.g-item{overflow:hidden;border-radius:4px;position:relative}
+.g-item.wide{grid-column:span 2}
+.g-item.tall{grid-row:span 2}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.g-item:hover img{transform:scale(1.05)}
+
+/* ── MARMORINA ── */
+.marmorina{background:var(--white);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.marm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.marm-img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;box-shadow:0 4px 20px rgba(58,45,30,.09);transition:transform .3s}
+.marm-img:hover{transform:scale(1.02)}
+
+/* ── PER LA SALUTE ── */
+.salute{background:var(--dark)}
+.salute .tag{color:var(--gold)}
+.salute .title{color:var(--white)}
+.salute-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px}
+.s-card{background:rgba(255,255,255,.05);border:1px solid rgba(201,169,110,.15);border-radius:4px;padding:36px}
+.s-card h3{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--white);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.s-card h3 span{font-size:1.6rem}
+.s-card p{font-size:.87rem;line-height:1.95;color:var(--warm)}
+.salute-note{
+  margin-top:36px;background:rgba(201,169,110,.07);
+  border:1px solid rgba(201,169,110,.18);border-radius:4px;
+  padding:24px 32px;font-size:.84rem;line-height:1.85;
+  color:var(--warm);font-style:italic;text-align:center;
+}
+
+/* ── CONTATTI ── */
+.contatti{background:var(--cream);text-align:center;padding:110px 56px}
+.contatti .title{margin:0 auto 12px}
+.contatti .sub{margin:0 auto 48px;text-align:center}
+.contact-row{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+.c-card{
+  display:flex;align-items:center;gap:16px;
+  background:var(--white);padding:24px 40px;border-radius:4px;
+  text-decoration:none;color:var(--dark);
+  box-shadow:0 4px 24px rgba(58,45,30,.07);
+  border:1px solid var(--beige);
+  transition:all .35s;min-width:230px;
+}
+.c-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(58,45,30,.12);border-color:var(--gold)}
+.c-icon{font-size:2.4rem;flex-shrink:0}
+.c-info{}
+.c-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--dark);display:block;margin-bottom:3px}
+.c-handle{font-size:.78rem;color:var(--gold-text);letter-spacing:.06em}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--dark);padding:40px 56px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;
+}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--white);letter-spacing:.12em}
+.footer-logo em{font-style:italic;color:var(--gold)}
+.footer-links{display:flex;gap:28px;list-style:none}
+.footer-links a{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--warm);text-decoration:none;transition:color .3s}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{font-size:.72rem;color:var(--warm);opacity:.6}
+
+/* BANNER */
+.top-banner{background:var(--dark);color:var(--gold);text-align:center;padding:11px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+
+/* FLAME per hero fallback */
+.flame-fallback{
+  width:320px;height:440px;
+  background:linear-gradient(145deg,#f5ede0,#e6d8c4);
+  border-radius:4px;box-shadow:0 24px 80px rgba(58,45,30,.14);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+}
+.flame{width:16px;height:32px;background:linear-gradient(to top,#e8a020,#f5d87a,#fffce8);border-radius:50% 50% 35% 35%;animation:flicker 1.8s ease-in-out infinite alternate;filter:drop-shadow(0 0 10px rgba(232,160,32,.7))}
+@keyframes flicker{0%{transform:rotate(-3deg) scaleY(1)}50%{transform:rotate(2deg) scaleY(.9)}100%{transform:rotate(-1deg) scaleY(1.05)}}
+.wick{width:2px;height:10px;background:#5a3a1a;margin:0 auto}
+.candle-body-el{width:100px;height:170px;background:linear-gradient(135deg,#f8f0e4,#eddfc8,#dccbb0);border-radius:8px 8px 4px 4px;position:relative;box-shadow:inset -10px 0 24px rgba(139,111,82,.15)}
+.candle-label-el{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);width:72px;background:rgba(250,248,244,.9);padding:8px 4px;text-align:center;border-radius:1px;border:1px solid rgba(201,169,110,.3);font-family:'Cormorant Garamond',serif;font-size:.7rem;letter-spacing:.1em;color:var(--dark)}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  .hero,.about,.marmorina{grid-template-columns:1fr;padding:90px 20px 60px}
+  .hero::before{display:none}
+  .hero-visual{justify-content:center}
+  section{padding:70px 20px}
+  .prod-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+  .salute-grid{grid-template-columns:1fr}
+  .valori-grid{grid-template-columns:1fr}
+  .contatti{padding:70px 20px}
+  footer{flex-direction:column;text-align:center;padding:32px 20px}
+  .footer-links{flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:540px){
+  .prod-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+  .g-item.wide{grid-column:span 1}
+  .marm-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="top-banner">✦ Ogni creazione Lumé nasce a mano, con amore e pazienza ✦</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="logo-wrap">
+    <img src="images/logo.png" alt="Lumé" class="logo-img" onerror="this.style.display='none'">
+    <span class="logo-text">Lum<em>é</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Homepage</a></li>
+    <li><a href="#creazioni">Creazioni</a></li>
+    <li><a href="#salute">Per la salute</a></li>
+    <li><a href="#contatti">Contatti</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="eyebrow">Candele artigianali personalizzate</div>
+    <h1>Ogni fiamma racconta<br><em>la tua storia</em></h1>
+    <div class="hero-line"></div>
+    <p>Mi chiamo Veronica e Lumé nasce dal mio amore per la luce, i dettagli e le atmosfere che fanno bene al cuore. Ho iniziato a creare candele per trasformare emozioni e ricordi in qualcosa di concreto: un profumo, una fiamma accesa, un gesto di cura.</p>
+  </div>
+  <div class="hero-visual">
+    <div style="position:relative">
+      <img src="images/candela-intrecciata.jpg" alt="Candela Lumé" class="hero-photo"
+        onerror="this.outerHTML='<div class=\'flame-fallback\'><div class=\'flame\'></div><div class=\'wick\'></div><div class=\'candle-body-el\'><div class=\'candle-label-el\'>Lumé</div></div></div>'">
+      <div class="hero-badge">Fatto a mano<br>con ♥</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHI SONO -->
+<section class="about" id="about">
+  <div class="about-photo-wrap">
+    <img src="images/candela-floreale.jpg" alt="Creazione Lumé" class="about-photo"
+      onerror="this.style.background='var(--beige)';this.style.minHeight='400px'">
+  </div>
+  <div>
+    <span class="tag">Chi sono</span>
+    <h2 class="title">Lumé è il mio <em>spazio sicuro</em></h2>
+    <div class="rule"></div>
+    <p class="about-p">Per me una candela non è solo decorazione: è una pausa, un momento da proteggere, un modo per rendere speciale anche la semplicità, un simbolo che mi ricorda qualcosa.</p>
+    <blockquote class="about-quote">
+      "Non è solo cera che prende forma. È tempo, calma, attenzione ai dettagli, mani che creano, pensieri che si addolciscono."
+    </blockquote>
+    <p class="about-p">Ogni creazione Lumé è realizzata a mano con attenzione e pazienza, scegliendo forme raffinate, tonalità delicate e un'estetica elegante e luminosa. Il mio obiettivo è portare alle persone una sensazione di calma e bellezza: che sia per un'occasione importante o per la tua quotidianità, vorrei che Lumé fosse un piccolo ricordo da accendere o guardare ogni volta che serve.</p>
+  </div>
+</section>
+
+<!-- VALORI -->
+<section class="valori">
+  <span class="tag">I miei valori</span>
+  <h2 class="title" style="color:var(--white)">Artigianato, <em>cura</em> e bellezza autentica</h2>
+  <div class="valori-grid">
+    <div class="vcard">
+      <span class="vcard-icon">🤲</span>
+      <h3>Fatto a mano</h3>
+      <p>Ogni candela viene colata, decorata e rifinita interamente a mano. Piccole imperfezioni che raccontano autenticità e dedizione artigianale.</p>
+    </div>
+    <div class="vcard">
+      <span class="vcard-icon">✨</span>
+      <h3>Personalizzabile</h3>
+      <p>Mi piace creare ascoltando le richieste, i gusti e le esigenze di chi mi contatta. Ogni pezzo può diventare unico e su misura per ogni occasione.</p>
+    </div>
+    <div class="vcard">
+      <span class="vcard-icon">🌿</span>
+      <h3>Estetica luminosa</h3>
+      <p>Forme raffinate, tonalità delicate, packaging curato. Ogni dettaglio è scelto per creare un'esperienza visiva e sensoriale completa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CREAZIONI -->
+<section class="creazioni" id="creazioni">
+  <span class="tag">Le mie creazioni</span>
+  <h2 class="title">Candele per <em>ogni occasione</em></h2>
+  <p class="sub">Da Lumé ogni candela prende vita per rappresentare un momento speciale. Ecco alcune delle mie creazioni.</p>
+
+  <div class="prod-grid">
+
+    <div class="prod-card">
+      <img src="images/candela-floreale.jpg" alt="Candela Floreale Autunnale" class="prod-img">
+      <div class="prod-body">
+        <span class="prod-cat">Collezione Floreale</span>
+        <div class="prod-name">Rose Autunnali</div>
+        <p class="prod-desc">Peonie e rose scolpite in cera, adagiate in un contenitore in vetro. Un pezzo unico che porta l'autunno in casa.</p>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <img src="images/vassoio-floreale.jpg" alt="Vassoio Floreale" class="prod-img">
+      <div class="prod-body">
+        <span class="prod-cat">Collezione Floreale</span>
+        <div class="prod-name">Vassoio Primavera</div>
+        <p class="prod-desc">Roselline e peonie avorio e gialle su vassoio in marmorina con fiori secchi. Centro tavola elegante e profumato.</p>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <img src="images/sculture-classiche.jpg" alt="Sculture Classiche" class="prod-img">
+      <div class="prod-body">
+        <span class="prod-cat">Collezione Scultura</span>
+        <div class="prod-name">Classici in cera</div>
+        <p class="prod-desc">David, Venere e colonna romana — sculture iconiche reinterpretate in cera avorio. Oggetti d'arte e di arredamento.</p>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <img src="images/rose-vassoio.jpg" alt="Rose e Busto" class="prod-img">
+      <div class="prod-body">
+        <span class="prod-cat">Collezione Scultura</span>
+        <div class="prod-name">Rosa & Busto</div>
+        <p class="prod-desc">Rosa cipria, rosellina avorio e busto femminile su vassoio in marmorina. Una composizione che è già un regalo.</p>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <img src="images/busto-laurea.jpg" alt="Busto Laurea" class="prod-img">
+      <div class="prod-body">
+        <span class="prod-cat">Occasioni speciali · Laurea</span>
+        <div class="prod-name">Busto della Laurea</div>
+        <div class="prod-price">a partire da 6€</div>
+        <p class="prod-desc">Il busto classico con tocco e nappina: un ricordo unico e originale per il giorno più importante.</p>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <img src="images/abbraccio.jpg" alt="Candela Abbraccio" class="prod-img">
+      <div class="prod-body">
+        <span class="prod-cat">Occasioni speciali · Matrimonio</span>
+        <div class="prod-name">Abbraccio</div>
+        <div class="prod-price">a partire da 7€</div>
+        <p class="prod-desc">La figura della coppia abbracciata in cera avorio perlata. Delicata e romantica, perfetta per ogni celebrazione d'amore.</p>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <img src="images/segnaposto-matrimonio.jpg" alt="Segnaposto Matrimonio" class="prod-img">
+      <div class="prod-body">
+        <span class="prod-cat">Occasioni speciali · Matrimonio</span>
+        <div class="prod-name">Segnaposto Mani</div>
+        <div class="prod-price">a partire da 2€</div>
+        <p class="prod-desc">Cuore in cera con mani intrecciate — una bomboniera semplice e poetica che i tuoi ospiti conserveranno.</p>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <img src="images/angelo-comunione.jpg" alt="Angelo Comunione" class="prod-img">
+      <div class="prod-body">
+        <span class="prod-cat">Occasioni speciali · Comunione</span>
+        <div class="prod-name">Angelo con Cuore d'oro</div>
+        <div class="prod-price">a partire da 3€</div>
+        <p class="prod-desc">Angioletto in cera o marmorina con ali e cuore dorati. Raffinato e prezioso, ideale come bomboniera.</p>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <img src="images/croce-comunione.jpg" alt="Croce Comunione" class="prod-img">
+      <div class="prod-body">
+        <span class="prod-cat">Occasioni speciali · Comunione</span>
+        <div class="prod-name">Croce in cera</div>
+        <div class="prod-price">a partire da 6€</div>
+        <p class="prod-desc">Candela a forma di croce in cera avorio, disponibile in varie dimensioni. Simbolica ed elegante.</p>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <img src="images/terrarium.jpg" alt="Terrarium" class="prod-img">
+      <div class="prod-body">
+        <span class="prod-cat">Botaniche · Cresima &amp; Comunione</span>
+        <div class="prod-name">Terrarium</div>
+        <div class="prod-price">a partire da 4€</div>
+        <p class="prod-desc">Succulente in cera sage green in contenitore di vetro. Personalizzabili per ogni evento.</p>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <img src="images/candela-vetro.jpg" alt="Candela in vetro" class="prod-img">
+      <div class="prod-body">
+        <span class="prod-cat">Collezione classica</span>
+        <div class="prod-name">Candela in vasetto</div>
+        <div class="prod-price">a partire da 6€</div>
+        <p class="prod-desc">Cera di soia in pregiato vasetto di cristallo con coperchio. Elegante, profumata e duratura.</p>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <img src="images/candela-intrecciata.jpg" alt="Candela Intrecciata" class="prod-img">
+      <div class="prod-body">
+        <span class="prod-cat">Collezione classica</span>
+        <div class="prod-name">Candela Intrecciata</div>
+        <p class="prod-desc">Texture a treccia scolpita in cera avorio. Bella sia accesa che spenta, è un oggetto decorativo a tutti gli effetti.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="gallery-title-wrap">
+    <div>
+      <span class="tag">Gallery</span>
+      <h2 class="title">Ogni dettaglio <em>racconta qualcosa</em></h2>
+    </div>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-item wide tall"><img src="images/candela-floreale.jpg" alt="Creazione floreale"></div>
+    <div class="g-item"><img src="images/busto-laurea.jpg" alt="Busto laurea"></div>
+    <div class="g-item"><img src="images/angelo-comunione.jpg" alt="Angelo"></div>
+    <div class="g-item"><img src="images/abbraccio.jpg" alt="Abbraccio"></div>
+    <div class="g-item"><img src="images/terrarium.jpg" alt="Terrarium"></div>
+    <div class="g-item wide"><img src="images/vassoio-floreale.jpg" alt="Vassoio floreale"></div>
+    <div class="g-item"><img src="images/sculture-classiche.jpg" alt="Sculture"></div>
+  </div>
+</section>
+
+<!-- MARMORINA -->
+<section class="marmorina">
+  <div>
+    <span class="tag">Accessori in marmorina</span>
+    <h2 class="title">Ogni candela merita il suo <em>contesto</em></h2>
+    <div class="rule"></div>
+    <p class="sub">Ogni candela va valorizzata al meglio. Ecco perché realizzo anche prodotti in marmorina per accompagnare le mie creazioni in cera: contenitori, vassoi e porta-candele che completano l'esperienza e diventano essi stessi oggetti decorativi.</p>
+  </div>
+  <div class="marm-grid">
+    <img src="images/cofanetto-marmorina.jpg" alt="Cofanetto con candela" class="marm-img">
+    <img src="images/porta-piante-marmorina.jpg" alt="Porta piante marmorina" class="marm-img">
+    <img src="images/segnaposto-matrimonio.jpg" alt="Segnaposto" class="marm-img">
+    <img src="images/rose-vassoio.jpg" alt="Vassoio marmorina" class="marm-img">
+  </div>
+</section>
+
+<!-- PER LA SALUTE -->
+<section class="salute" id="salute">
+  <span class="tag">Per la salute</span>
+  <h2 class="title" style="color:var(--white)">Accendere una candela è un <em>gesto che cura</em></h2>
+  <p class="sub" style="color:var(--warm);max-width:600px">Un gesto semplice, ma capace di influenzare positivamente il modo in cui percepiamo gli spazi e il tempo che dedichiamo a noi stessi.</p>
+  <div class="salute-grid">
+    <div class="s-card">
+      <h3><span>🔆</span>La luce calda</h3>
+      <p>La luce naturale di una fiamma è meno stimolante rispetto alle luci artificiali intense o agli schermi digitali. Questo favorisce un'atmosfera più rilassante, aiutando il corpo e la mente a rallentare e ritrovare una sensazione di calma.</p>
+    </div>
+    <div class="s-card">
+      <h3><span>🌸</span>Il potere del profumo</h3>
+      <p>L'olfatto è uno dei sensi più direttamente collegati alle aree del cervello che regolano emozioni e memoria. Fragranze delicate, percepibili anche a candela spenta, contribuiscono a creare un ambiente armonioso e influenzano positivamente l'umore.</p>
+    </div>
+    <div class="s-card">
+      <h3><span>👁️</span>Benessere visivo</h3>
+      <p>Anche senza essere accese, le candele diventano oggetti di benessere visivo. La loro forma, il colore e il profumo rendono gli spazi più accoglienti, trasmettendo una sensazione di ordine, calore e cura.</p>
+    </div>
+    <div class="s-card">
+      <h3><span>🧘</span>Un rituale quotidiano</h3>
+      <p>Accendere — o semplicemente osservare — una candela significa concedersi un momento di attenzione verso se stessi. Vorrei che Lumé fosse quel piccolo ricordo da accendere o guardare ogni volta che ne hai bisogno.</p>
+    </div>
+  </div>
+  <div class="salute-note">
+    ✦ Le candele non sono una terapia medica né sostituiscono trattamenti professionali. Il loro valore risiede nel rituale, nell'atmosfera e nella qualità dell'esperienza quotidiana: piccoli momenti di pausa, luce e presenza. ✦
+  </div>
+</section>
+
+<!-- CONTATTI -->
+<section class="contatti" id="contatti">
+  <span class="tag">Contatti</span>
+  <h2 class="title">Condividi con me <em>la tua idea</em></h2>
+  <p class="sub">Scrivimi per personalizzare una creazione o semplicemente per dire ciao. Rispondo sempre con piacere.</p>
+  <div class="contact-row">
+    <a href="https://www.instagram.com/lumecandele_artigianali/" target="_blank" class="c-card">
+      <div class="c-icon">📸</div>
+      <div class="c-info">
+        <span class="c-name">Instagram</span>
+        <span class="c-handle">@lumecandele_artigianali</span>
+      </div>
+    </a>
+    <a href="https://wa.me/393317094174" target="_blank" class="c-card">
+      <div class="c-icon">💬</div>
+      <div class="c-info">
+        <span class="c-name">WhatsApp</span>
+        <span class="c-handle">+39 331 709 4174</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Lum<em>é</em></div>
+  <ul class="footer-links">
+    <li><a href="#home">Homepage</a></li>
+    <li><a href="#creazioni">Creazioni</a></li>
+    <li><a href="#salute">Per la salute</a></li>
+    <li><a href="#contatti">Contatti</a></li>
+  </ul>
+  <span class="footer-copy">© 2025 Lumé · Candele Artigianali di Veronica</span>
+</footer>
+
+</body>
+</html>
